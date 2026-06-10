@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asgor Ali Gazi Technical Services L.L.C | UAE</title>
+  <meta name="description" content="Asgor Ali Gazi Technical Services L.L.C — Complete technical services across the UAE. Electrical, Plumbing, Interior Finishing, Tiling, Glass & Aluminum, Parking Solutions. Safe. Reliable. Professional." />
+  <meta name="keywords" content="technical services UAE, electrical services Dubai, parking solutions UAE, interior finishing UAE, plumbing UAE, tiling UAE, glass aluminum works UAE" />
+  <meta property="og:title" content="Asgor Ali Gazi Technical Services L.L.C | UAE" />
+  <meta property="og:description" content="Complete technical building solutions across all UAE Emirates." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.14%20AM.jpeg" />
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.14%20AM.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #1a202c; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Variables ─── */
+    :root {
+      --navy: #0b2545;
+      --navy-dark: #071828;
+      --navy-mid: #163a6b;
+      --gold: #c8a84b;
+      --gold-dark: #b8943a;
+      --green: #25D366;
+      --green-dark: #1ebe5d;
+      --bg-light: #f7f8fa;
+      --text-muted: #6b7280;
+    }
+
+    /* ─── Layout ─── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    @media(min-width:1024px){ .container { padding: 0 32px; } }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e7eb;
+      transition: box-shadow 0.3s;
+    }
+    #navbar.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .nav-brand-text p:first-child {
+      font-size: 12px; font-weight: 900; color: var(--navy);
+      text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2;
+    }
+    .nav-brand-text p:last-child {
+      font-size: 10px; font-weight: 600; color: var(--gold); line-height: 1.2;
+    }
+    .nav-links { display: none; align-items: center; gap: 28px; }
+    @media(min-width:768px){ .nav-links { display: flex; } }
+    .nav-links a {
+      font-size: 13px; font-weight: 600; color: #4b5563;
+      letter-spacing: 0.03em; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-actions { display: none; align-items: center; gap: 10px; }
+    @media(min-width:768px){ .nav-actions { display: flex; } }
+    .btn-outline-navy {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1.5px solid var(--navy); color: var(--navy);
+      padding: 7px 14px; border-radius: 4px;
+      font-size: 12px; font-weight: 600; transition: all 0.2s;
+    }
+    .btn-outline-navy:hover { background: var(--navy); color: #fff; }
+    .btn-green {
+      background: var(--green); color: #fff;
+      padding: 7px 14px; border-radius: 4px;
+      font-size: 12px; font-weight: 600; transition: background 0.2s;
+    }
+    .btn-green:hover { background: var(--green-dark); }
+    .nav-hamburger {
+      display: flex; flex-direction: column; gap: 5px; cursor: pointer;
+      padding: 6px; background: none; border: none;
+    }
+    @media(min-width:768px){ .nav-hamburger { display: none; } }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy); border-radius: 2px; transition: all 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-mobile {
+      display: none; flex-direction: column;
+      background: #fff; border-top: 1px solid #f3f4f6;
+      padding: 16px 20px 20px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      padding: 9px 0; font-size: 14px; font-weight: 600;
+      color: #374151; border-bottom: 1px solid #f3f4f6;
+    }
+    .nav-mobile a:hover { color: var(--navy); }
+    .nav-mobile-actions { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; }
+    .nav-mobile-actions a {
+      border-bottom: none; text-align: center;
+      padding: 11px; border-radius: 4px; font-size: 13px;
+    }
+
+    /* ─── Section header style ─── */
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .eyebrow-line { width: 36px; height: 1px; background: var(--gold); }
+    .eyebrow-text {
+      font-size: 11px; font-weight: 700; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.2em;
+    }
+    .section-title {
+      font-size: clamp(26px,4vw,38px); font-weight: 900;
+      color: var(--navy); line-height: 1.2; margin-bottom: 12px;
+    }
+    .section-sub { font-size: 15px; color: var(--text-muted); max-width: 520px; line-height: 1.7; }
+
+    /* ─── HERO ─── */
+    #home {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 70px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(11,37,69,0.94) 0%, rgba(11,37,69,0.82) 55%, rgba(11,37,69,0.45) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      padding: 80px 0; max-width: 680px;
+    }
+    .hero-title {
+      font-size: clamp(34px,5.5vw,62px); font-weight: 900;
+      color: #fff; line-height: 1.1; margin-bottom: 8px;
+    }
+    .hero-title .gold { color: var(--gold); }
+    .hero-desc {
+      font-size: 15px; color: #d1d5db; line-height: 1.8;
+      max-width: 560px; margin: 18px 0 12px;
+    }
+    .offer-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold); color: var(--navy);
+      font-size: 12px; font-weight: 700;
+      padding: 7px 16px; border-radius: 4px;
+      margin: 8px 0 28px;
+    }
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 32px; margin-bottom: 36px;
+    }
+    .hero-stat-num { font-size: 32px; font-weight: 900; color: #fff; line-height: 1; }
+    .hero-stat-label { font-size: 11px; color: #9ca3af; margin-top: 3px; letter-spacing: 0.04em; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--green); color: #fff; font-weight: 700;
+      padding: 13px 24px; border-radius: 4px; font-size: 14px;
+      transition: background 0.2s; box-shadow: 0 4px 14px rgba(37,211,102,0.3);
+    }
+    .btn-wa:hover { background: var(--green-dark); }
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid rgba(255,255,255,0.4); color: #fff;
+      font-weight: 700; padding: 13px 24px; border-radius: 4px;
+      font-size: 14px; transition: all 0.2s;
+    }
+    .btn-outline-white:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── SERVICES ─── */
+    #services { padding: 96px 0; background: var(--bg-light); }
+    .services-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 20px; margin-top: 14px;
+    }
+    @media(min-width:640px){ .services-grid { grid-template-columns: 1fr 1fr; } }
+    @media(min-width:1024px){ .services-grid { grid-template-columns: repeat(4,1fr); } }
+    .service-card {
+      background: #fff; border-radius: 6px; overflow: hidden;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .service-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+    .service-img-wrap { height: 176px; overflow: hidden; position: relative; }
+    .service-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .service-card:hover .service-img-wrap img { transform: scale(1.06); }
+    .service-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,37,69,0.6), transparent);
+    }
+    .service-body { padding: 18px 18px 10px; }
+    .service-body h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 7px; }
+    .service-body p { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+    .service-foot { padding: 10px 18px 18px; }
+    .service-foot a { font-size: 12px; font-weight: 700; color: var(--gold); }
+    .service-foot a:hover { text-decoration: underline; }
+    .services-cta { margin-top: 48px; text-align: center; }
+    .btn-navy {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--navy); color: #fff; font-weight: 700;
+      padding: 14px 32px; border-radius: 4px; font-size: 14px;
+      transition: background 0.2s; box-shadow: 0 2px 8px rgba(11,37,69,0.25);
+    }
+    .btn-navy:hover { background: var(--navy-mid); }
+
+    /* ─── WHY US ─── */
+    #whyus { padding: 96px 0; background: #fff; }
+    .stats-bar {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-radius: 6px; overflow: hidden;
+      margin-bottom: 72px; box-shadow: 0 2px 12px rgba(11,37,69,0.15);
+    }
+    @media(min-width:768px){ .stats-bar { grid-template-columns: repeat(4,1fr); } }
+    .stat-cell {
+      background: var(--navy); text-align: center;
+      padding: 28px 16px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-num { font-size: 38px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.12em; margin-top: 5px; }
+    .whyus-grid { display: grid; gap: 56px; }
+    @media(min-width:1024px){ .whyus-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .whyus-desc { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold); color: var(--navy); font-weight: 700;
+      padding: 13px 28px; border-radius: 4px; font-size: 14px;
+      transition: background 0.2s; margin-top: 8px;
+    }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .reasons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media(max-width:480px){ .reasons-grid { grid-template-columns: 1fr; } }
+    .reason-card {
+      background: var(--bg-light); border-radius: 6px; padding: 18px;
+      border: 1px solid #e5e7eb;
+    }
+    .reason-header { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .reason-check { color: var(--gold); font-size: 15px; font-weight: 900; }
+    .reason-header h3 { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .reason-card p { font-size: 12px; color: var(--text-muted); line-height: 1.7; padding-left: 22px; }
+    .offer-banner {
+      margin-top: 72px; border-radius: 6px; overflow: hidden;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    }
+    .offer-banner-inner {
+      display: flex; flex-direction: column;
+      align-items: flex-start; gap: 20px; padding: 32px;
+    }
+    @media(min-width:768px){
+      .offer-banner-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .offer-eyebrow { font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 6px; }
+    .offer-title { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+    .offer-sub { font-size: 13px; color: #9ca3af; }
+
+    /* ─── GALLERY ─── */
+    #gallery { padding: 96px 0; background: var(--navy); }
+    #gallery .section-title { color: #fff; }
+    #gallery .section-sub { color: #9ca3af; }
+    .gallery-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-top: 14px;
+    }
+    @media(min-width:640px){ .gallery-grid { grid-template-columns: repeat(3,1fr); } }
+    @media(min-width:1024px){ .gallery-grid { grid-template-columns: repeat(4,1fr); } }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 6px;
+      aspect-ratio: 1; cursor: pointer;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(11,37,69,0.72);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 14px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { font-size: 11px; font-weight: 600; color: #fff; }
+
+    /* ─── CONTACT ─── */
+    #contact { padding: 96px 0; background: var(--bg-light); }
+    .contact-grid { display: grid; gap: 48px; margin-top: 14px; }
+    @media(min-width:1024px){ .contact-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .contact-cards { display: flex; flex-direction: column; gap: 14px; }
+    .contact-card {
+      display: flex; align-items: center; gap: 18px;
+      background: #fff; padding: 18px 20px; border-radius: 6px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      transition: border-color 0.2s;
+    }
+    .contact-card:hover { border-color: var(--gold); }
+    .contact-icon {
+      width: 46px; height: 46px; background: var(--navy); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-icon svg { width: 20px; height: 20px; }
+    .contact-label { font-size: 10px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+    .contact-value { font-size: 16px; font-weight: 900; color: var(--navy); }
+    .contact-value-sm { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .contact-sub { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+    .btn-wa-full {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--green); color: #fff; font-weight: 700;
+      padding: 16px; border-radius: 6px; font-size: 14px;
+      transition: background 0.2s;
+      box-shadow: 0 4px 14px rgba(37,211,102,0.25);
+      margin-top: 6px;
+    }
+    .btn-wa-full:hover { background: var(--green-dark); }
+
+    /* UAE Map panel */
+    .uae-map-panel {
+      background: var(--navy); border-radius: 10px;
+      padding: 28px; display: flex; flex-direction: column; align-items: center;
+    }
+    .map-label { font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 18px; }
+    .uae-map-panel svg { width: 100%; max-width: 360px; }
+    .emirates-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 20px; }
+    .emirates-tags span {
+      font-size: 11px; color: #d1d5db;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      padding: 4px 12px; border-radius: 20px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--navy-dark); color: #fff; }
+    .footer-inner { padding: 60px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 36px; margin-bottom: 48px; }
+    @media(min-width:640px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media(min-width:1024px){ .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .footer-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .footer-brand-name { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.2; }
+    .footer-brand-sub { font-size: 11px; color: var(--gold); font-weight: 600; line-height: 1.2; }
+    .footer-desc { font-size: 13px; color: #6b7280; line-height: 1.8; margin-bottom: 18px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-social {
+      width: 34px; height: 34px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.2s;
+    }
+    .footer-social:hover { opacity: 0.8; }
+    .footer-col-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: #fff;
+      border-bottom: 1px solid #1f2937; padding-bottom: 10px; margin-bottom: 16px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a {
+      font-size: 13px; color: #6b7280; display: flex;
+      align-items: center; gap: 6px; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-links .arr { color: var(--gold); }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 2px; }
+    .footer-contact-item span { font-size: 13px; color: #6b7280; line-height: 1.6; word-break: break-word; }
+    .footer-bottom {
+      border-top: 1px solid #111827; padding-top: 22px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    @media(min-width:640px){ .footer-bottom { flex-direction: row; justify-content: space-between; } }
+    .footer-bottom p { font-size: 12px; color: #374151; }
+
+    /* ─── Floating WhatsApp ─── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .wa-float:hover { background: var(--green-dark); transform: scale(1.1); }
+    .wa-float svg { width: 28px; height: 28px; }
+
+    /* ─── WA SVG path shared ─── */
+    .wa-icon-path { fill: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     NAVBAR
+══════════════════════════════ -->
+<header id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">
+        <img class="nav-logo" src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.14%20AM.jpeg" alt="AAG Logo" />
+        <div class="nav-brand-text">
+          <p>Asgor Ali Gazi</p>
+          <p>Technical Services L.L.C</p>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#whyus">Why Us</a>
+        <a href="#gallery">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+971565302095" class="btn-outline-navy">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.4 2 2 0 0 1 3.62 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 5.89 5.89l.9-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16.1l.52.82z"/></svg>
+          +971 56 530 2095
+        </a>
+        <a href="https://wa.me/971565302095" target="_blank" rel="noopener noreferrer" class="btn-green">WhatsApp</a>
+      </div>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#whyus" onclick="closeMenu()">Why Us</a>
+    <a href="#gallery" onclick="closeMenu()">Projects</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <div class="nav-mobile-actions">
+      <a href="tel:+971565302095" class="btn-outline-navy" style="justify-content:center;">Call Now</a>
+      <a href="https://wa.me/971565302095" target="_blank" rel="noopener noreferrer" class="btn-green" style="text-align:center;padding:11px;">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section id="home">
+  <div class="hero-bg">
+    <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.49.13%20AM.jpeg" alt="AAG Technical Services UAE" />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">UAE · Licensed &amp; Insured</span>
+      </div>
+
+      <h1 class="hero-title">
+        Your Trusted Partner<br />
+        <span class="gold">Across the UAE</span>
+      </h1>
+
+      <p class="hero-desc">
+        Asgor Ali Gazi Technical Services L.L.C delivers end-to-end building solutions — from electrical and plumbing to interior fit-out, parking structures, and glass works — for homes, villas, offices, and commercial properties throughout the United Arab Emirates.
+      </p>
+
+      <div class="offer-badge">
+        <span>🎁</span> Special Offer: 20% OFF + Free Site Visit
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">100+</div>
+          <div class="hero-stat-label">Projects Completed</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">95%</div>
+          <div class="hero-stat-label">Client Satisfaction</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5+</div>
+          <div class="hero-stat-label">Years in UAE</div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="https://wa.me/971565302095?text=Hello%2C%20I%20am%20interested%20in%20your%20services." target="_blank" rel="noopener noreferrer" class="btn-wa">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path class="wa-icon-path" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="#services" class="btn-outline-white">Our Services →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     SERVICES
+══════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">What We Do</span>
+    </div>
+    <h2 class="section-title">Our Core Services</h2>
+    <p class="section-sub">We deliver a complete range of technical building services — all under one trusted company, serving the entire UAE.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-05-31%20at%207.50.08%20AM%20(1).jpeg" alt="Smart Parking Solutions" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <h3>Smart Parking Solutions</h3>
+          <p>Durable, designer parking shades and canopy structures engineered for homes, villas, and commercial properties across the UAE.</p>
+        </div>
+        <div class="service-foot"><a href="#contact">Get a Quote →</a></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM.jpeg" alt="Electrical Services" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <h3>Electrical Services</h3>
+          <p>Full-range electrical installations, wiring, rewiring, panel upgrades, and lighting solutions handled by certified technicians.</p>
+        </div>
+        <div class="service-foot"><a href="#contact">Get a Quote →</a></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM%20(2).jpeg" alt="Interior & Finishing" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <h3>Interior &amp; Finishing</h3>
+          <p>High-quality interior fit-out and finishing works for residential and commercial spaces — every detail handled with care.</p>
+        </div>
+        <div class="service-foot"><a href="#contact">Get a Quote →</a></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM%20(3).jpeg" alt="Carpentry & Woodwork" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <h3>Carpentry &amp; Woodwork</h3>
+          <p>Custom carpentry, built-in furniture, and detailed woodwork — crafted precisely to match your vision and space requirements.</p>
+        </div>
+        <div class="service-foot"><a href="#contact">Get a Quote →</a></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM%20(4).jpeg" alt="Plumbing & Sanitary" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <h3>Plumbing &amp; Sanitary</h3>
+          <p>Complete plumbing installations, sanitary fittings, pipe works, and maintenance solutions for all types of buildings.</p>
+        </div>
+        <div class="service-foot"><a href="#contact">Get a Quote →</a></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM%20(1).jpeg" alt="Plaster & Gypsum Works" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <h3>Plaster &amp; Gypsum Works</h3>
+          <p>Professional plastering, gypsum ceilings, partition walls, and decorative gypsum work for a flawless, premium finish.</p>
+        </div>
+        <div class="service-foot"><a href="#contact">Get a Quote →</a></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.15%20AM.jpeg" alt="Tile & Floor Finishing" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <h3>Tile &amp; Floor Finishing</h3>
+          <p>Expert floor and wall tiling — from marble to ceramic — installed with precision for bathrooms, kitchens, and all living areas.</p>
+        </div>
+        <div class="service-foot"><a href="#contact">Get a Quote →</a></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img-wrap">
+          <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.16%20AM%20(1).jpeg" alt="Glass & Aluminum Works" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <h3>Glass &amp; Aluminum Works</h3>
+          <p>Modern glass facades, aluminum windows, doors, curtain walls, and partitions — installed to the highest standards.</p>
+        </div>
+        <div class="service-foot"><a href="#contact">Get a Quote →</a></div>
+      </div>
+
+    </div>
+
+    <div class="services-cta">
+      <a href="https://wa.me/971565302095" target="_blank" rel="noopener noreferrer" class="btn-navy">Discuss Your Project with Us →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     WHY US
+══════════════════════════════ -->
+<section id="whyus">
+  <div class="container">
+
+    <div class="stats-bar">
+      <div class="stat-cell">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years in UAE</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Support Available</div>
+      </div>
+    </div>
+
+    <div class="whyus-grid">
+      <div>
+        <div class="eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">Why Choose Us</span>
+        </div>
+        <h2 class="section-title">Built on Trust,<br />Delivered with Expertise</h2>
+        <p class="whyus-desc">Since our founding, Asgor Ali Gazi Technical Services L.L.C has earned a reputation built on integrity and skilled workmanship. We don't just complete projects — we build lasting relationships with every client across the UAE.</p>
+        <p class="whyus-desc">Whether it's a small apartment renovation or a large commercial fit-out, we bring the same dedication to quality and professionalism to every engagement.</p>
+        <a href="https://wa.me/971565302095?text=I%20would%20like%20a%20free%20consultation." target="_blank" rel="noopener noreferrer" class="btn-gold">Request a Free Consultation</a>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="reason-card">
+          <div class="reason-header">
+            <span class="reason-check">✔</span>
+            <h3>Certified Professionals</h3>
+          </div>
+          <p>Every technician is trained, licensed, and experienced in UAE construction standards.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-header">
+            <span class="reason-check">✔</span>
+            <h3>Quality Guaranteed</h3>
+          </div>
+          <p>We use only premium materials with a workmanship guarantee on every project.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-header">
+            <span class="reason-check">✔</span>
+            <h3>Transparent Pricing</h3>
+          </div>
+          <p>Honest, itemized quotes with no hidden charges — what we quote is what you pay.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-header">
+            <span class="reason-check">✔</span>
+            <h3>On-Time Delivery</h3>
+          </div>
+          <p>We commit to deadlines and have a strong track record of completing projects on schedule.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-header">
+            <span class="reason-check">✔</span>
+            <h3>All UAE Covered</h3>
+          </div>
+          <p>We serve Dubai, Abu Dhabi, Sharjah, Ajman, RAK, Fujairah, and Umm Al Quwain.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-header">
+            <span class="reason-check">✔</span>
+            <h3>One-Stop Solution</h3>
+          </div>
+          <p>Electrical, plumbing, finishing, carpentry, glass, parking — all under one trusted team.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="offer-banner">
+      <div class="offer-banner-inner">
+        <div>
+          <p class="offer-eyebrow">Limited Time Offer</p>
+          <h3 class="offer-title">20% Discount + Free Site Visit</h3>
+          <p class="offer-sub">Available for new clients across all seven UAE Emirates. Contact us today.</p>
+        </div>
+        <a href="https://wa.me/971565302095?text=I%20want%20to%20claim%20the%2020%25%20discount%20offer." target="_blank" rel="noopener noreferrer" class="btn-gold" style="white-space:nowrap;">Claim This Offer →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     GALLERY
+══════════════════════════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Our Portfolio</span>
+    </div>
+    <h2 class="section-title">Selected Projects</h2>
+    <p class="section-sub">A glimpse of the work we've delivered for clients across the UAE — residential, commercial, and industrial.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-05-31%20at%207.50.08%20AM%20(1).jpeg" alt="Parking Shade Structure" loading="lazy" />
+        <div class="gallery-overlay"><span>Parking Shade Structure</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.49.13%20AM.jpeg" alt="Parking Canopy" loading="lazy" />
+        <div class="gallery-overlay"><span>Parking Canopy</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.49.15%20AM.jpeg" alt="Parking Solutions" loading="lazy" />
+        <div class="gallery-overlay"><span>Parking Solutions</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM.jpeg" alt="Electrical Installation" loading="lazy" />
+        <div class="gallery-overlay"><span>Electrical Installation</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM%20(1).jpeg" alt="Electrical Wiring" loading="lazy" />
+        <div class="gallery-overlay"><span>Electrical Wiring</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM%20(2).jpeg" alt="Interior Finishing" loading="lazy" />
+        <div class="gallery-overlay"><span>Interior Finishing</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM%20(3).jpeg" alt="Carpentry Works" loading="lazy" />
+        <div class="gallery-overlay"><span>Carpentry Works</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.51.15%20AM%20(4).jpeg" alt="Building Solutions" loading="lazy" />
+        <div class="gallery-overlay"><span>Building Solutions</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.15%20AM.jpeg" alt="Tile Finishing" loading="lazy" />
+        <div class="gallery-overlay"><span>Tile Finishing</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.16%20AM.jpeg" alt="Professional Team" loading="lazy" />
+        <div class="gallery-overlay"><span>Professional Team</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.16%20AM%20(1).jpeg" alt="Glass & Aluminum" loading="lazy" />
+        <div class="gallery-overlay"><span>Glass &amp; Aluminum</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.17%20AM.jpeg" alt="Aluminum Works" loading="lazy" />
+        <div class="gallery-overlay"><span>Aluminum Works</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.17%20AM%20(1).jpeg" alt="Completed Project" loading="lazy" />
+        <div class="gallery-overlay"><span>Completed Project</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     CONTACT
+══════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Get In Touch</span>
+    </div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">We're available for enquiries, site visits, and consultations across all UAE Emirates. Reach out through any of the channels below.</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-cards">
+          <a href="tel:+971565302095" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8a84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.4 2 2 0 0 1 3.62 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 5.89 5.89l.9-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16.1l.52.82z"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Phone / WhatsApp</p>
+              <p class="contact-value">+971 56 530 2095</p>
+            </div>
+          </a>
+          <a href="mailto:gazitechnicalservices@gmail.com" class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8a84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Email</p>
+              <p class="contact-value-sm">gazitechnicalservices@gmail.com</p>
+            </div>
+          </a>
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c8a84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Service Area</p>
+              <p class="contact-value-sm">All Emirates, UAE</p>
+              <p class="contact-sub">Dubai · Abu Dhabi · Sharjah · Ajman · RAK · Fujairah · UAQ</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/971565302095?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="btn-wa-full" style="margin-top:20px;">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path class="wa-icon-path" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Start a Conversation on WhatsApp
+        </a>
+      </div>
+
+      <!-- UAE Map Panel -->
+      <div class="uae-map-panel">
+        <p class="map-label">We Serve All UAE Emirates</p>
+        <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 320 20 L 360 30 L 380 60 L 375 90 L 360 110 L 340 130 L 310 145 L 295 170 L 280 200 L 265 230 L 240 260 L 210 275 L 185 278 L 160 272 L 130 265 L 100 255 L 75 240 L 55 220 L 40 195 L 35 170 L 42 148 L 55 130 L 65 110 L 70 85 L 80 65 L 95 50 L 115 38 L 140 28 L 165 22 L 190 18 L 215 16 L 240 16 L 265 17 L 290 18 Z" fill="#163a6b" stroke="#c8a84b" stroke-width="2"/>
+          <line x1="265" y1="17" x2="310" y2="145" stroke="#c8a84b" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.5"/>
+          <line x1="240" y1="16" x2="280" y2="200" stroke="#c8a84b" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.5"/>
+          <line x1="215" y1="16" x2="265" y2="230" stroke="#c8a84b" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.5"/>
+          <line x1="165" y1="22" x2="130" y2="265" stroke="#c8a84b" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.5"/>
+          <line x1="140" y1="28" x2="100" y2="255" stroke="#c8a84b" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.5"/>
+          <circle cx="235" cy="210" r="7" fill="#c8a84b"/>
+          <text x="246" y="214" fill="#c8a84b" font-size="11" font-weight="bold" font-family="Inter,sans-serif">Dubai</text>
+          <circle cx="145" cy="250" r="6" fill="#c8a84b"/>
+          <text x="100" y="244" fill="white" font-size="10" font-family="Inter,sans-serif">Abu Dhabi</text>
+          <circle cx="255" cy="195" r="5" fill="#9ca3af"/>
+          <text x="263" y="199" fill="#9ca3af" font-size="9" font-family="Inter,sans-serif">Sharjah</text>
+          <circle cx="305" cy="90" r="4" fill="#9ca3af"/>
+          <text x="312" y="93" fill="#9ca3af" font-size="9" font-family="Inter,sans-serif">RAK</text>
+          <circle cx="340" cy="145" r="4" fill="#9ca3af"/>
+          <text x="347" y="149" fill="#9ca3af" font-size="9" font-family="Inter,sans-serif">Fujairah</text>
+          <circle cx="200" cy="145" r="28" fill="#c8a84b" fill-opacity="0.15" stroke="#c8a84b" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="200" y="140" text-anchor="middle" fill="#c8a84b" font-size="9" font-weight="bold" font-family="Inter,sans-serif">UAE</text>
+          <text x="200" y="153" text-anchor="middle" fill="#c8a84b" font-size="9" font-family="Inter,sans-serif">Coverage</text>
+        </svg>
+        <div class="emirates-tags">
+          <span>Dubai</span><span>Abu Dhabi</span><span>Sharjah</span>
+          <span>Ajman</span><span>RAK</span><span>Fujairah</span><span>UAQ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand">
+          <img class="footer-logo" src="https://raw.githubusercontent.com/gazitechnicalservices-prog/gazitechnicalservices/main/img/WhatsApp%20Image%202026-06-02%20at%204.52.14%20AM.jpeg" alt="AAG" />
+          <div>
+            <p class="footer-brand-name">Asgor Ali Gazi</p>
+            <p class="footer-brand-sub">Technical Services L.L.C</p>
+          </div>
+        </div>
+        <p class="footer-desc">A trusted name in UAE technical services — delivering quality workmanship across residential, commercial, and industrial projects since 2019.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/971565302095" target="_blank" rel="noopener noreferrer" class="footer-social" style="background:#25D366;">
+            <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="mailto:gazitechnicalservices@gmail.com" class="footer-social" style="background:#0b2545;border:1px solid #374151;">
+            <svg width="16" height="16" fill="none" stroke="#c8a84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services"><span class="arr">›</span> Smart Parking Solutions</a></li>
+          <li><a href="#services"><span class="arr">›</span> Electrical Services</a></li>
+          <li><a href="#services"><span class="arr">›</span> Interior &amp; Finishing</a></li>
+          <li><a href="#services"><span class="arr">›</span> Carpentry &amp; Woodwork</a></li>
+          <li><a href="#services"><span class="arr">›</span> Plumbing &amp; Sanitary</a></li>
+          <li><a href="#services"><span class="arr">›</span> Plaster &amp; Gypsum Works</a></li>
+          <li><a href="#services"><span class="arr">›</span> Tile &amp; Floor Finishing</a></li>
+          <li><a href="#services"><span class="arr">›</span> Glass &amp; Aluminum Works</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#home"><span class="arr">›</span> Home</a></li>
+          <li><a href="#services"><span class="arr">›</span> Services</a></li>
+          <li><a href="#whyus"><span class="arr">›</span> Why Choose Us</a></li>
+          <li><a href="#gallery"><span class="arr">›</span> Projects</a></li>
+          <li><a href="#contact"><span class="arr">›</span> Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Contact</h4>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="#c8a84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.4 2 2 0 0 1 3.62 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 5.89 5.89l.9-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16.1l.52.82z"/></svg>
+          <span>+971 56 530 2095</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="#c8a84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>gazitechnicalservices@gmail.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" fill="none" stroke="#c8a84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><span>United Arab Emirates</span><br/><span style="font-size:11px;color:#4b5563;">All Seven Emirates</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Asgor Ali Gazi Technical Services L.L.C. All rights reserved.</p>
+      <p>Licensed &amp; Insured · United Arab Emirates</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════
+     FLOATING WHATSAPP
+══════════════════════════════ -->
+<a href="https://wa.me/971565302095" target="_blank" rel="noopener noreferrer" class="wa-float" title="Chat on WhatsApp">
+  <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('nav-mobile');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
